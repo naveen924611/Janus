@@ -20,4 +20,4 @@ async function testConnection() {
     client?.destroy();
   }
 }
-testConnection();
+module.exports = {testConnection};

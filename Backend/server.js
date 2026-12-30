@@ -1,8 +1,20 @@
 const express = require('express');
 const app = express();
-
-app.get('/',(req,res)=>{
-    res.json({message:"Hello We are starting you Project"});
+require('dotenv').config();
+app.use(express.json());
+app.use('/',require("./routes/services.route"));
+app.get('/test',async(req,res)=>{
+    try{
+    const test = await require("./Config/test-connection").testConnection();
+    if(!test){
+        return res.status(500).json({message:"AWS not conntected"});
+    }
+   return  res.json({message:"Hello We are starting you Project", AWS_D:test});
+    }catch(error){
+      return res.status(500).json({Message:"Error in server"});
+    }finally{
+        
+    }
 })
 
 app.listen(3000,()=>{
